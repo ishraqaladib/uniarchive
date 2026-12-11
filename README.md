@@ -1,18 +1,29 @@
 # UniArchive
 
-UniArchive is a university academic repository built from the supplied SRS and UI reference. It includes a React frontend, an Express REST API, authenticated local/Google Drive PDF storage, and MySQL support. A persistent embedded SQLite database is the default for easy local setup. No ChatGPT account or sign-in is involved.
+UniArchive is a university academic resource repository developed for **WEB 300**. Students can browse course materials, share PDFs, and save resources, while moderators and administrators review submissions and manage the library. It includes a React frontend, an Express REST API, authenticated local/Google Drive PDF storage, and MySQL support. A persistent embedded SQLite database is the default for easy local setup.
+
+**[Open the live website](https://uniarchive-psi.vercel.app)** · [API documentation](docs/API.md) · [Requirements coverage](docs/REQUIREMENTS.md) · [Deployment details](docs/DEPLOYMENT.md)
+
+## For project reviewers
+
+Open the live website to explore the landing page. To use the library, create an account at [Sign up](https://uniarchive-psi.vercel.app/signup), verify your email, and sign in. Uploaded PDFs remain pending until a moderator or administrator approves them. Public demo credentials are available only in the local setup below; they do not work on the live website.
+
+For a complete role-based demonstration, run the project locally and use the student, moderator, and administrator accounts below. A useful walkthrough is to upload a PDF as the student, approve it as the moderator, then return to the student account to find, save, and download it. The administrator account also exposes course, department, and member management.
 
 ## Quick start
 
-Install Node.js 20.19+ or 22.12+ (and npm). Extract this ZIP, open a terminal in the `UniArchive` folder, then run:
+Install Node.js 20.19+ or 22.12+ (and npm), then run:
 
 ```sh
+git clone https://github.com/ishraqaladib/uniarchive.git
+cd uniarchive
 npm ci
+npm run build
 npm run seed
 npm start
 ```
 
-Open **http://localhost:3000**. The production frontend build is already included in `dist`, so the quick start does not need a build step. `npm run seed` creates illustrative courses, actual sample PDFs, and three verified demo accounts. Seeding is optional and repeatable; it does not reset an existing account's password.
+Open **http://localhost:3000**. `npm run build` generates the production frontend in `dist`; generated assets are excluded from Git and built by Vercel during deployment. If you downloaded the repository ZIP instead, extract it and run the commands starting with `npm ci` inside its project folder. `npm run seed` creates illustrative courses, actual sample PDFs, and three verified demo accounts. Seeding is optional and repeatable; it does not reset an existing account's password.
 
 | Role                  | Email                    | Demo password  |
 | --------------------- | ------------------------ | -------------- |
